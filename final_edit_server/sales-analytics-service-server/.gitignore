@@ -1,0 +1,64 @@
+# .gitignore
+venv/
+__pycache__/
+*.pyc
+.env
+alembic/versions/*.pyc
+.DS_Store
+*.db
+*.sqlite
+.pytest_cache/
+
+# ДОБАВИТЬ ЭТО:
+
+# IDE и редакторы
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.temp
+
+# Python
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Базы данных
+*.db
+*.sqlite
+*.sqlite3
+
+# Alembic (но НЕ удалять версии!)
+alembic/__pycache__/
+alembic/versions/__pycache__/
+# НО не игнорируйте сами файлы миграций!
+
+# Файлы конфигурации с секретами
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.crt
+
+# Докер
+*.pid
+docker-compose.override.yml
+
+# Файлы проекта
+*.egg-info/
+dist/
+build/

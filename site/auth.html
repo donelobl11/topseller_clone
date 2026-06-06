@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Topseller PRO — Вход</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        <img src="images/logo.svg" alt="">
+    </div>
+
+    <div><a href="#" class="header__link">Найти ответ в базе знаний</a></div>
+    <div><a href="#" class="header__link">Решить проблему в телеграме</a></div>
+    <div><a href="#" class="header__link">Написать вопрос на почту</a></div>
+    <div><a href="#" class="header__link header__link--phone">
+        Проконсультироваться по телефону +7 (495) 818-61-65
+    </a></div>
+</header>
+
+<main class="auth">
+    <div class="auth__card">
+        <h1 class="auth__title">Вход</h1>
+
+        <form class="auth__form">
+            <div class="auth__field">
+                <label class="auth__label">
+                    Ваш админский логин от МойСклад
+                </label>
+                <input
+                    type="email"
+                    class="auth__input"
+                    placeholder="admin@domain.ru"
+                    id="login"
+                >
+            </div>
+
+            <div class="auth__field">
+                <label class="auth__label">
+                    Ваш пароль для МойСклад
+                </label>
+                <input
+                    id="password"
+                    type="password"
+                    class="auth__input"
+                    placeholder="••••••••"
+                >
+            </div>
+
+            <button type="submit" class="auth__button" id="loginButton">
+                Войти или создать новый аккаунт
+            </button>
+
+            <div class="auth__note">
+                🔒 Ваш пароль не сохраняется, с помощью него получаем токен.
+            </div>
+        </form>
+    </div>
+</main>
+<script src="config.js"></script>
+<script type="module" src="js/auth.js"></script>
+</body>
+</html>

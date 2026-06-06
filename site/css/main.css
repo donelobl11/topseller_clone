@@ -1,0 +1,1538 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #222;
+    padding: 10px 60px;
+}
+
+
+.header {
+    border-bottom: 1px solid #eee;
+}
+
+/* контейнер меню */
+.main-menu {
+    align-items: center;
+    padding: 15px 25px;
+    display: flex;
+    gap: 24px;
+}
+
+/* ссылка */
+.main-menu-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #999;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* подпись под названием */
+.main-menu-link span {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 400;
+    color: #bbb;
+}
+
+/* TOPSELLER */
+.main-menu-link_topseller:hover,
+.main-menu-link_topseller.active {
+    color: #00500d;
+}
+
+.main-menu-link_topseller:hover span,
+.main-menu-link_topseller.active span {
+    color: #00500d;
+}
+
+/* PIM */
+.main-menu-link_pimsys:hover,
+.main-menu-link_pimsys.active {
+    color: #00648b;
+}
+
+.main-menu-link_pimsys:hover span,
+.main-menu-link_pimsys.active span {
+    color: #00648b;
+}
+
+/* PROTOOLS */
+.main-menu-link_protools:hover,
+.main-menu-link_protools.active {
+    color: #000000;
+}
+
+.main-menu-link_protools:hover span,
+.main-menu-link_protools.active span {
+    color: #000000;
+}
+
+/* OZON */
+.main-menu-link_ozon:hover,
+.main-menu-link_ozon.active {
+    color: #1100ff;
+}
+
+.main-menu-link_ozon:hover span,
+.main-menu-link_ozon.active span {
+    color: #1100ff;
+}
+
+/* WILDBERRIES */
+.main-menu-link_wb:hover,
+.main-menu-link_wb.active {
+    color: #a10087;
+}
+
+.main-menu-link_wb:hover span,
+.main-menu-link_wb.active span {
+    color: #a10087;
+}
+
+/* YANDEX MARKET */
+.main-menu-link_yandexmarket:hover,
+.main-menu-link_yandexmarket.active {
+    color: #e4c200;
+}
+
+.main-menu-link_yandexmarket:hover span,
+.main-menu-link_yandexmarket.active span {
+    color: #e4c200;
+}
+
+/* MEGA MARKET */
+.main-menu-link_megamarket:hover,
+.main-menu-link_megamarket.active {
+    color: #00e431;
+}
+
+.main-menu-link_megamarket:hover span,
+.main-menu-link_megamarket.active span {
+    color: #00e431;
+}
+
+/* EXIT */
+.main-menu-link_exit:hover,
+.main-menu-link_exit.active {
+    color: #b1251b;
+}
+
+.main-menu-link_exit:hover span,
+.main-menu-link_exit.active span {
+    color: #b30c00;
+}
+
+/* layout */
+.content {
+    border-top: 1px solid #eee;
+    margin: 50px;
+    display: flex;
+    height: 100vh;
+    background: #f6f6f6;
+}
+
+/* left panel */
+.nodes-panel {
+    width: 360px;
+    background: #ffffff;
+    border-right: 1px solid #e6e6e6;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+/* header */
+.nodes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.nodes-title {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.nodes-count {
+    font-weight: 500;
+    color: #888;
+}
+
+.nodes-add {
+    padding: 6px 12px;
+    font-size: 12px;
+    border: 1px solid #5b7cff;
+    background: #fff;
+    color: #5b7cff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.nodes-add:hover {
+    background: #f0f3ff;
+}
+
+/* list */
+.nodes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* card */
+.node-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-radius: 6px;
+    background: #f3f3f3;
+    cursor: pointer;
+}
+
+.node-card.active {
+    background: #6fd1b6;
+}
+
+.node-info {
+    max-width: 260px;
+}
+
+.node-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.node-meta {
+    font-size: 11px;
+    color: #555;
+    margin-top: 4px;
+}
+
+/* toggle */
+.node-toggle {
+    position: relative;
+    width: 34px;
+    height: 18px;
+}
+
+.node-toggle input {
+    display: none;
+}
+
+.node-toggle span {
+    position: absolute;
+    inset: 0;
+    background: #ccc;
+    border-radius: 20px;
+}
+
+.node-toggle span::before {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: 0.2s;
+}
+
+.node-toggle input:checked + span {
+    background: #000;
+}
+
+.node-toggle input:checked + span::before {
+    transform: translateX(16px);
+}
+
+
+
+
+.store-right {
+    flex: 1;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.store-top-menu {
+    border-bottom: 1px solid #eee;
+    padding: 12px 24px;
+}
+
+.store-top-menu-left {
+    display: flex;
+    gap: 20px;
+}
+
+.store-tab {
+    font-size: 13px;
+    color: #666;
+    cursor: pointer;
+}
+
+.store-tab.active {
+    color: #2d6cdf;
+    font-weight: 600;
+}
+
+.store-content {
+    padding: 24px;
+}
+
+.store-title {
+    margin-bottom: 24px;
+}
+
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.store-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.store-block label {
+    font-size: 12px;
+    color: #666;
+}
+
+.store-block input,
+.store-block select {
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+}
+
+.store-delete {
+    margin-top: 18px;
+    height: 36px;
+    background: #fff;
+    border: 1px solid #ff4d4f;
+    color: #ff4d4f;
+    border-radius: 4px;
+    cursor: pointer;
+}
+/* ===== ОБЩИЙ КОНТЕЙНЕР ===== */
+.products-top-menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    font-family: sans-serif;
+}
+
+/* ===== ЛЕВАЯ, ЦЕНТРАЛЬНАЯ И ПРАВАЯ ГРУППЫ ===== */
+.products-left,
+.products-center,
+.products-right {
+    display: flex;
+    align-items: center;
+}
+
+/* центральная группа - просто пустое место */
+.products-center {
+    flex: 1;
+}
+
+/* ===== КНОПКИ ВКЛАДОК ===== */
+.product-tab {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px 12px;
+    margin-right: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s, border-color 0.2s;
+    font-size: 14px;
+}
+
+.product-tab .icon {
+    margin-right: 6px;
+}
+
+/* последний элемент в группе не имеет margin */
+.products-left .product-tab:last-child,
+.products-right .product-tab:last-child {
+    margin-right: 0;
+}
+
+/* hover */
+.product-tab:hover {
+    background: #f0f0f0;
+}
+
+/* активная вкладка */
+.product-tab.active {
+    background: #3498db;
+    color: white;
+    border-color: #2980b9;
+}
+
+/* ===== КОНТЕНТ ПОДВКЛАДОК ===== */
+.products-content {
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-top: none;
+}
+
+.subtab-content {
+    display: none;
+}
+
+/* активная видимая вкладка */
+.subtab-content.active {
+    display: block;
+}
+
+
+
+
+
+.products-links {
+    max-width: 920px;
+    padding: 24px 32px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1f2937;
+}
+
+/* ------------------ titles & text ------------------ */
+
+.links-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.links-description {
+    margin-bottom: 10px;
+    color: #4b5563;
+}
+
+/* ------------------ checkboxes ------------------ */
+
+.checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.checkbox input[type="checkbox"] {
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+.checkbox span {
+    user-select: none;
+}
+
+/* ------------------ options block ------------------ */
+
+.links-options {
+    margin: 18px 0;
+}
+
+/* ------------------ primary button ------------------ */
+
+.btn {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 4px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #6366f1;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #4f46e5;
+}
+
+/* ------------------ warning block ------------------ */
+
+.links-warning {
+    margin: 24px 0;
+    padding-left: 16px;
+    border-left: 4px solid #ef4444;
+}
+
+.warning-text {
+    margin: 6px 0 0 26px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* ------------------ settings ------------------ */
+
+.links-settings {
+    margin-top: 28px;
+}
+
+.links-settings h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.settings-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 14px;
+}
+
+.settings-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.settings-col label {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.settings-col select {
+    min-width: 200px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+}
+
+/* ------------------ settings options ------------------ */
+
+.settings-options {
+    margin-top: 12px;
+}
+
+/* ------------------ extra blocks ------------------ */
+
+.links-extra {
+    margin-top: 28px;
+}
+
+.links-extra h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+
+
+
+
+/* ===============export tab============================== */
+
+.export-prices{
+    max-width:900px;
+    font-family: Arial, sans-serif;
+}
+
+.export-prices__title{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.export-prices__description{
+    font-size:14px;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.export-prices__row{
+    display:flex;
+    gap:40px;
+    margin-bottom:20px;
+}
+
+.export-prices__field{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.export-prices__label{
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.export-prices__input{
+    height:36px;
+    border:1px solid #ddd;
+    border-radius:4px;
+    padding:0 10px;
+    font-size:14px;
+}
+
+.export-prices__hint{
+    font-size:12px;
+    color:#888;
+    margin-top:4px;
+}
+
+.export-prices__checkbox{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+    margin-top:10px;
+}
+
+.export-prices__button{
+    margin-top:20px;
+    padding:10px 18px;
+    border:none;
+    border-radius:4px;
+    background:#5865f2;
+    color:#fff;
+    font-size:14px;
+    cursor:pointer;
+}
+.export-prices__button:disabled {
+    background: #a0a7f5;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+.export-prices__button:disabled:hover {
+    background: #a0a7f5;
+    opacity: 0.7;
+}
+.export-prices__button:hover{
+    background:#4752d4;
+}
+
+.export-prices__settings{
+    margin-top:40px;
+}
+
+.export-prices__settings-title{
+    font-size:16px;
+    margin-bottom:15px;
+}
+
+.export-prices__select-field{
+    width:250px;
+    display:flex;
+    flex-direction:column;
+}
+
+.export-prices__select{
+    height:36px;
+    border:1px solid #ddd;
+    border-radius:4px;
+    padding:0 10px;
+}
+
+.export-prices__auto{
+    margin-top:40px;
+    padding:25px;
+    background:#e9e7fb;
+    border-radius:6px;
+}
+
+.export-prices__auto-header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.export-prices__auto-title{
+    font-size:15px;
+    font-weight:600;
+}
+
+.export-prices__auto-desc{
+    font-size:13px;
+    color:#666;
+}
+
+.export-prices__switch input{
+    display:none;
+}
+
+.export-prices__switch span{
+    width:36px;
+    height:20px;
+    background:#ccc;
+    border-radius:20px;
+    display:inline-block;
+    position:relative;
+}
+
+.export-prices__switch span:before{
+    content:"";
+    width:16px;
+    height:16px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    top:2px;
+    left:2px;
+    transition:.2s;
+}
+
+.export-prices__switch input:checked + span{
+    background:#5865f2;
+}
+
+.export-prices__switch input:checked + span:before{
+    transform:translateX(16px);
+}
+
+.export-prices-auto-update{
+    margin-top:40px;
+    padding:30px;
+    background:#e9e6ff;
+    border-radius:6px;
+}
+
+.export-prices-auto-update__header{
+    margin-bottom:25px;
+}
+
+.export-prices-auto-update__toggle{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:10px;
+}
+
+.export-prices-auto-update__title{
+    font-size:16px;
+    font-weight:600;
+}
+
+.export-prices-auto-update__description{
+    font-size:14px;
+    margin-bottom:4px;
+}
+
+.export-prices-auto-update__hint{
+    font-size:13px;
+    color:#666;
+}
+
+.export-prices-auto-update__form{
+    margin-top:20px;
+}
+
+
+/* ========================export-stocks========================== */
+
+.export-stocks{
+    max-width:1000px;
+    font-family:Arial, sans-serif;
+}
+
+.export-stocks__title{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.export-stocks__description{
+    font-size:14px;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.export-stocks__form{
+    display:flex;
+    flex-direction: column;
+    gap:20px;
+    align-items:flex-start;
+    margin-bottom:30px;
+}
+
+.export-stocks__field{
+    display:flex;
+    flex-direction:column;
+}
+.export-stocks__field p{
+    font-size: 12px;
+    margin-left: 15px;
+    opacity: 0.7;
+}
+.export-stocks__label{
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.export-stocks__select,
+.export-stocks__input{
+    height:36px;
+    border:1px solid #ddd;
+    border-radius:4px;
+    padding:0 10px;
+    font-size:14px;
+}
+
+.export-stocks__button{
+    height:36px;
+    padding:0 16px;
+    border:none;
+    background:#5865f2;
+    color:white;
+    border-radius:4px;
+    cursor:pointer;
+}
+.export-stocks__button:disabled {
+    background: #a0a7f5;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+.export-stocks-settings{
+    margin-top:20px;
+}
+
+.export-stocks-settings__title{
+    font-size:16px;
+    margin-bottom:15px;
+}
+
+.export-stocks-settings__grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.export-stocks-warehouses{
+    margin-top:40px;
+}
+
+.export-stocks-warehouses__header{
+    display:flex;
+    flex-direction: column;
+    margin-bottom:15px;
+    align-items:flex-start;
+}
+
+.export-stocks-warehouses__button{
+    background:#5865f2;
+    color:#fff;
+    border:none;
+    padding:8px 14px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.export-stocks-table{
+    border:1px solid #eee;
+    border-radius:6px;
+}
+
+.export-stocks-table__header,
+.export-stocks-table__row{
+    display:grid;
+    grid-template-columns:2fr 2fr 3fr 60px;
+    gap:15px;
+    padding:12px;
+    align-items:center;
+}
+
+.export-stocks-table__header{
+    background:#fafafa;
+    font-size:13px;
+    font-weight:600;
+}
+
+.export-stocks-table__row{
+    border-top:1px solid #eee;
+}
+
+.export-stocks-table__days{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    font-size:12px;
+}
+
+.export-stocks-table__delete{
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.export-stocks-auto{
+    margin-top:40px;
+    padding:25px;
+    background:#e9e6ff;
+    border-radius:6px;
+}
+
+.export-stocks-auto__title{
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.export-stocks-auto__description{
+    font-size:13px;
+    color:#666;
+    margin-bottom:20px;
+}
+
+.export-stocks-auto__form{
+    display:flex;
+    gap:20px;
+}
+
+
+.export-stocks__switch input{
+    display:none;
+}
+
+.export-stocks__switch span{
+    width:36px;
+    height:20px;
+    background:#ccc;
+    border-radius:20px;
+    display:inline-block;
+    position:relative;
+}
+.export-stocks__switch p{
+    display:inline;
+
+}
+.export-stocks__switch span:before{
+    content:"";
+    width:16px;
+    height:16px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    top:2px;
+    left:2px;
+    transition:.2s;
+}
+
+.export-stocks__switch input:checked + span{
+    background:#5865f2;
+}
+
+.export-stocks__switch input:checked + span:before{
+    transform:translateX(16px);
+}
+
+
+
+
+
+/* ===== ОБЩИЙ КОНТЕЙНЕР ===== */
+.orders-top-menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    font-family: sans-serif;
+}
+
+/* ===== ЛЕВАЯ, ЦЕНТРАЛЬНАЯ И ПРАВАЯ ГРУППЫ ===== */
+.orders-left,
+.orders-center,
+.orders-right {
+    display: flex;
+    align-items: center;
+}
+
+/* центральная группа - просто пустое место */
+.orders-center {
+    flex: 1;
+}
+
+/* ===== КНОПКИ ВКЛАДОК ===== */
+.order-tab {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px 12px;
+    margin-right: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s, border-color 0.2s;
+    font-size: 14px;
+}
+
+.order-tab .icon {
+    margin-right: 6px;
+}
+
+/* последний элемент в группе не имеет margin */
+.orders-left .order-tab:last-child,
+.orders-right .order-tab:last-child {
+    margin-right: 0;
+}
+
+/* hover */
+.orders-tab:hover {
+    background: #f0f0f0;
+}
+
+/* активная вкладка */
+.orders-tab.active {
+    background: #3498db;
+    color: white;
+    border-color: #2980b9;
+}
+
+/* ===== КОНТЕНТ ПОДВКЛАДОК ===== */
+.orders-content {
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-top: none;
+}
+
+
+.orders-links {
+    max-width: 920px;
+    padding: 24px 32px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1f2937;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.orders-import-container {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+}
+
+/* Заголовок */
+.orders-import-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Ряд с полями */
+.orders-import-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.orders-import-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.orders-import-field label {
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #6b7280;
+}
+
+.orders-import-input {
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Чекбокс */
+.orders-import-checkbox {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+/* Кнопка */
+.orders-import-button {
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.orders-import-button:hover {
+    background: #4f46e5;
+}
+
+.orders-import-button:disabled {
+    background: #a0a7f5;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+.orders-import-button:disabled:hover {
+    background: #a0a7f5;
+    opacity: 0.7;
+}
+
+/* Описание */
+.orders-import-description {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 10px;
+    max-width: 600px;
+}
+
+/* Разделитель */
+.orders-import-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 20px 0;
+}
+
+/* Блок переключателя */
+.orders-import-toggle-block {
+    padding: 12px;
+    border-left: 4px solid #6366f1;
+    margin-bottom: 15px;
+    background: #ffffff;
+}
+
+/* Подсвеченный блок */
+.orders-import-highlight {
+    background: #eef2ff;
+}
+
+/* Сам toggle */
+.orders-import-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+/* Подтекст */
+.orders-import-subtext {
+    display: block;
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+
+
+.autocomplete-list {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    width: 100%;
+    z-index: 10;
+}
+
+.autocomplete-item {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.autocomplete-item:hover {
+    background: #f0f0f0;
+}
+
+
+.orders-settings-status-row {
+    position: relative;
+}
+
+.autocomplete-list-status {
+    position: absolute;
+    top: 100%;       /* сразу под инпутом */
+    left: 0;
+    right: 0;        /* вместо width:100% */
+    background: white;
+    border: 1px solid #ccc;
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.autocomplete-item-status {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.autocomplete-item-status:hover {
+    background: #f0f0f0;
+}
+/* ======================================orders-settings================================ */
+
+.orders-settings-container {
+  padding: 18px 20px 28px;
+  background: #fff;
+  color: #222;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.orders-settings-section {
+  padding: 18px 0 22px;
+  border-top: 1px solid #ececec;
+}
+
+.orders-settings-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.orders-settings-section-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #222;
+}
+
+.orders-settings-subsection {
+  margin-top: 12px;
+}
+
+.orders-settings-subsection-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #222;
+}
+
+.orders-settings-subsection-text {
+  max-width: 1040px;
+  margin: 0 0 12px;
+  color: #6b7280;
+}
+
+.orders-settings-grid {
+  display: grid;
+  gap: 16px 18px;
+}
+
+.orders-settings-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.orders-settings-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.orders-settings-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.orders-settings-grid-spaced {
+  margin-top: 18px;
+}
+
+.orders-settings-field {
+  min-width: 0;
+}
+
+.orders-settings-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2b2b2b;
+}
+
+.orders-settings-input,
+.orders-settings-select,
+.orders-settings-status-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 31px;
+  padding: 0 10px;
+  border: 1px solid #d8d8d8;
+  border-radius: 2px;
+  background: #fff;
+  color: #222;
+  font-size: 12px;
+  outline: none;
+}
+
+.orders-settings-input:focus,
+.orders-settings-select:focus,
+.orders-settings-status-input:focus {
+  border-color: #a7a7ff;
+  box-shadow: 0 0 0 2px rgba(102, 102, 255, 0.08);
+}
+
+.orders-settings-hint,
+.orders-settings-option-text,
+.orders-settings-status-hint {
+  margin-top: 6px;
+  color: #7b7b7b;
+  font-size: 11px;
+}
+
+.orders-settings-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  color: #222;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.orders-settings-check-ml {
+  margin-left: 20px;
+}
+
+.orders-settings-check input {
+  margin-top: 2px;
+  accent-color: #4f46e5;
+}
+
+.orders-settings-check-hint {
+  margin-top: 4px;
+  padding-left: 22px;
+}
+
+.orders-settings-price-link-wrap {
+  display: flex;
+  align-items: end;
+  padding-bottom: 4px;
+}
+
+.orders-settings-price-link {
+  color: #3758ff;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+.orders-settings-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orders-settings-status-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  align-items: center;
+  min-height: 56px;
+  padding: 10px 14px;
+  background: #f3f3f3;
+  border-radius: 2px;
+}
+
+.orders-settings-status-left {
+  min-width: 0;
+}
+
+.orders-settings-status-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #222;
+}
+
+.orders-settings-status-input {
+  background: #fff;
+}
+
+.orders-settings-warehouse-text {
+  max-width: 1120px;
+}
+
+.orders-settings-warehouse-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.orders-settings-warehouse-button {
+  height: 28px;
+  padding: 0 14px;
+  border: 1px solid #7f8cff;
+  background: #fff;
+  color: #5f6bff;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.orders-settings-warehouse-button:hover {
+  background: #f5f7ff;
+}
+
+.orders-settings-warehouse-link {
+  color: #3758ff;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+.orders-settings-option-block {
+  margin-top: 18px;
+  padding-top: 2px;
+}
+
+.orders-settings-option-title {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #222;
+}
+
+.orders-settings-small-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: #3758ff;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+@media (max-width: 1200px) {
+  .orders-settings-grid-4,
+  .orders-settings-grid-3,
+  .orders-settings-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-settings-status-row {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-settings-warehouse-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+
+.orders-save-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #111;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    z-index: 999;
+}
+
+.orders-save-bar.hidden {
+    display: none;
+}
+
+.orders-save-btn {
+    background: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+}
+
+.orders-cancel-btn {
+    background: #444;
+    color: white;
+    padding: 10px 20px;
+}
+
+
+
+.export-stocks__message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    min-width: 320px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transform: translateX(120%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.export-stocks__message.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.export-stocks__message--success {
+    background: #22c55e;
+}
+
+.export-stocks__message--error {
+    background: #ef4444;
+}
+
+.hidden {
+    display: none;
+}
+
+.warehouse-autocomplete {
+    position: relative;
+}
+
+.warehouse-autocomplete-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    max-height: 180px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.warehouse-autocomplete-list:not(:empty) {
+    display: block;
+}
+
+.warehouse-autocomplete-item {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.warehouse-autocomplete-item:hover {
+    background: #f3f4f6;
+}
